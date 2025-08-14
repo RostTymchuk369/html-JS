@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 37 JavaScript Tasks</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .task {
+            background: white;
+            margin: 20px 0;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .task h2 {
+            color: #333;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        .console-output {
+            background-color: #000;
+            color: #00ff00;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: monospace;
+            margin-top: 10px;
+            white-space: pre-wrap;
+        }
+        .input-group {
+            margin: 10px 0;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Module 37 JavaScript Tasks</h1>
+    
+    <!-- Задание 6.1 - Палиндром -->
+    <div class="task">
+        <h2>Задание 6.1 - Палиндром</h2>
+        <p>Проверка, является ли слово палиндромом</p>
+        <div class="input-group">
+            <input type="text" id="palindromeInput" placeholder="Введите слово" value="Довод">
+            <button onclick="checkPalindrome()">Проверить палиндром</button>
+        </div>
+        <div id="palindromeOutput" class="console-output"></div>
+    </div>
+
+    <!-- Задание 6.2 - Уникальные значения -->
+    <div class="task">
+        <h2>Задание 6.2 - Уникальные значения массива</h2>
+        <p>Создание массива с уникальными значениями</p>
+        <button onclick="getUniqueValues()">Получить уникальные значения</button>
+        <div id="uniqueOutput" class="console-output"></div>
+    </div>
+
+    <!-- Задание 6.3 - Заполнение массива числами -->
+    <div class="task">
+        <h2>Задание 6.3 - Заполнение массива числами</h2>
+        <p>Создание массива чисел от 0 до введенного числа</p>
+        <div class="input-group">
+            <input type="number" id="numberInput" placeholder="Введите число" value="5">
+            <button onclick="createNumberArray()">Создать массив</button>
+        </div>
+        <div id="numberArrayOutput" class="console-output"></div>
+    </div>
+
+    <!-- Задание 6.4 - Крестики-нолики -->
+    <div class="task">
+        <h2>Задание 6.4 - Поле для крестиков-ноликов</h2>
+        <p>Рисование поля 3x3 для игры в крестики-нолики</p>
+        <button onclick="drawTicTacToe()">Нарисовать поле</button>
+        <div id="ticTacToeOutput" class="console-output"></div>
+    </div>
+
+    <!-- Задание 6.5 - Значения объекта в массив -->
+    <div class="task">
+        <h2>Задание 6.5 - Значения объекта в массив</h2>
+        <p>Извлечение всех значений из объекта в массив</p>
+        <button onclick="extractObjectValues()">Извлечь значения</button>
+        <div id="objectValuesOutput" class="console-output"></div>
+    </div>
+
+    <script>
+        // Функция для очистки консоли в блоке
+        function clearOutput(elementId) {
+            document.getElementById(elementId).textContent = '';
+        }
+
+        // Функция для вывода в консоль блока
+        function log(elementId, message) {
+            const element = document.getElementById(elementId);
+            element.textContent += message + '\n';
+        }
+
+        // Задание 6.1 - Палиндром
+        function checkPalindrome() {
+            const input = document.getElementById('palindromeInput').value;
+            clearOutput('palindromeOutput');
+            
+            if (!input.trim()) {
+                log('palindromeOutput', 'Введите слово для проверки');
+                return;
+            }
+
+            // Приводим к нижнему регистру и убираем пробелы для правильной проверки
+            const cleanWord = input.toLowerCase().replace(/\s/g, '');
+            const reversedWord = cleanWord.split('').reverse().join('');
+            
+            const isPalindrome = cleanWord === reversedWord;
+            
+            if (isPalindrome) {
+                log('palindromeOutput', `Слово ${input} является палиндромом`);
+            } else {
+                log('palindromeOutput', `Слово ${input} не является палиндромом`);
+            }
+            
+            // Также выводим в браузерную консоль
+            console.log(isPalindrome ? `Слово ${input} является палиндромом` : `Слово ${input} не является палиндромом`);
+        }
+
+        // Задание 6.2 - Уникальные значения
+        function getUniqueValues() {
+            clearOutput('uniqueOutput');
+            
+            const arr = [1, 2, 3, 1, 5, 4, 2, 3, 5, 'they', 'don\'t', 'know', 'that', 'we', 'know', 'that', 'they', 'know'];
+            
+            log('uniqueOutput', 'Исходный массив:');
+            log('uniqueOutput', JSON.stringify(arr));
+            
+            // Используем Set для получения уникальных значений
+            const uniqueArray = [...new Set(arr)];
+            
+            log('uniqueOutput', '\nМассив с уникальными значениями:');
+            log('uniqueOutput', JSON.stringify(uniqueArray));
+            
+            // Выводим в браузерную консоль
+            console.log('Уникальные значения:', uniqueArray);
+        }
+
+        // Задание 6.3 - Заполнение массива числами
+        function createNumberArray() {
+            clearOutput('numberArrayOutput');
+            
+            const inputValue = document.getElementById('numberInput').value;
+            const number = Number(inputValue);
+            
+            if (isNaN(number) || number < 0) {
+                log('numberArrayOutput', 'Введите корректное положительное число');
+                return;
+            }
+            
+            // Создаем массив от 0 до введенного числа включительно
+            const numbersArray = [];
+            for (let i = 0; i <= number; i++) {
+                numbersArray.push(i);
+            }
+            
+            log('numberArrayOutput', `Введенное число: ${number}`);
+            log('numberArrayOutput', `Созданный массив: ${JSON.stringify(numbersArray)}`);
+            
+            // Выводим в браузерную консоль
+            console.log(`Массив от 0 до ${number}:`, numbersArray);
+        }
+
+        // Задание 6.4 - Крестики-нолики
+        function drawTicTacToe() {
+            clearOutput('ticTacToeOutput');
+            
+            // Создаем поле 3x3
+            const symbols = ['x', 'o'];
+            let field = '';
+            
+            for (let row = 0; row < 3; row++) {
+                for (let col = 0; col < 3; col++) {
+                    // Чередуем символы
+                    const symbolIndex = (row + col) % 2;
+                    field += symbols[symbolIndex];
+                    
+                    // Добавляем пробел после каждого символа, кроме последнего в строке
+                    if (col < 2) {
+                        field += ' ';
+                    }
+                }
+                // Добавляем перенос строки после каждой строки, кроме последней
+                if (row < 2) {
+                    field += '\n';
+                }
+            }
+            
+            log('ticTacToeOutput', 'Поле для крестиков-ноликов:');
+            log('ticTacToeOutput', field);
+            
+            // Выводим в браузерную консоль
+            console.log('Поле для крестиков-ноликов:');
+            console.log(field);
+        }
+
+        // Задание 6.5 - Значения объекта в массив
+        function extractObjectValues() {
+            clearOutput('objectValuesOutput');
+            
+            const obj = {
+                some: 'some',
+                dom: 'text',
+                arr: [1, 2, 3, 4, 5],
+                tom: 'there'
+            };
+            
+            log('objectValuesOutput', 'Исходный объект:');
+            log('objectValuesOutput', JSON.stringify(obj, null, 2));
+            
+            const arrValues = [];
+            
+            // Перебираем все ключи объекта
+            for (let key in obj) {
+                const value = obj[key];
+                
+                // Если значение - массив, добавляем каждый элемент
+                if (Array.isArray(value)) {
+                    for (let i = 0; i < value.length; i++) {
+                        arrValues.push(value[i]);
+                    }
+                } else {
+                    // Иначе добавляем само значение
+                    arrValues.push(value);
+                }
+            }
+            
+            log('objectValuesOutput', '\nИтоговый массив значений:');
+            log('objectValuesOutput', JSON.stringify(arrValues));
+            
+            // Выводим в браузерную консоль
+            console.log('Значения объекта в массиве:', arrValues);
+        }
+
+        // Автоматически запускаем задание 6.4 при загрузке страницы для демонстрации
+        window.addEventListener('load', function() {
+            console.log('=== Module 37 JavaScript Tasks ===');
+            console.log('Все результаты также выводятся в консоль браузера (F12)');
+            console.log('Нажмите на кнопки для выполнения задач\n');
+        });
+    </script>
+</body>
+</html>
